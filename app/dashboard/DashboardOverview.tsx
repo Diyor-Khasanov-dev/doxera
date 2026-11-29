@@ -120,7 +120,7 @@ export default function DashboardOverview() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222222]">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-[#222222]">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
@@ -135,7 +135,7 @@ export default function DashboardOverview() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={fetchAnalytics}
@@ -148,7 +148,7 @@ export default function DashboardOverview() {
 
           <Link
             href="/dashboard/llc-management"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-all shadow-sm"
+            className="touch-target flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-all shadow-sm"
           >
             <span>Manage LLCs</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export default function DashboardOverview() {
       )}
 
       {/* TOP CARD: TOTALLY REGISTERED USERS */}
-      <div className="p-6 rounded-xl border border-[#222222] bg-[#0c0c0e] hover:border-zinc-700 transition-all relative overflow-hidden group shadow-lg">
+      <div className="p-4 sm:p-6 rounded-xl border border-[#222222] bg-[#0c0c0e] hover:border-zinc-700 transition-all relative overflow-hidden group shadow-lg">
         <div className="flex items-center justify-between text-xs text-zinc-400 mb-3">
           <span className="text-sm font-medium text-zinc-300">Totally Registered Users</span>
           <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:text-white transition-colors">
@@ -194,7 +194,7 @@ export default function DashboardOverview() {
       </div>
 
       {/* LINE CHART: REAL LLCs' ACTIVITY */}
-      <div className="rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl space-y-6">
+      <div className="rounded-xl border border-[#222222] bg-[#0c0c0e] p-4 sm:p-6 shadow-2xl space-y-6">
         {/* Chart Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#1f1f22]">
           <div>
@@ -207,7 +207,7 @@ export default function DashboardOverview() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex flex-wrap items-center gap-4 text-xs">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
               <span className="text-zinc-400">Total Registered Entities</span>
@@ -220,7 +220,7 @@ export default function DashboardOverview() {
         </div>
 
         {/* Line Chart Container */}
-        <div className="p-6 rounded-xl border border-[#1e1e22] bg-[#08080a] relative">
+        <div className="p-4 sm:p-6 rounded-xl border border-[#1e1e22] bg-[#08080a] relative">
           <div className="flex items-center justify-between text-xs text-zinc-400 mb-4">
             <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-zinc-500" />
@@ -232,7 +232,7 @@ export default function DashboardOverview() {
           </div>
 
           {/* Responsive SVG Line Chart */}
-          <div className="relative w-full overflow-hidden">
+          <div className="relative hidden w-full overflow-hidden sm:block">
             <svg
               viewBox={`0 0 ${svgWidth} ${svgHeight}`}
               className="w-full h-64 sm:h-72 select-none overflow-visible"
@@ -416,8 +416,30 @@ export default function DashboardOverview() {
             )}
           </div>
 
+          <table className="w-full text-left text-xs sm:hidden">
+            <caption className="sr-only">Daily LLC activity</caption>
+            <thead className="text-zinc-400">
+              <tr>
+                <th scope="col" className="pb-2 font-medium">Date</th>
+                <th scope="col" className="pb-2 text-right font-medium">Registered</th>
+                <th scope="col" className="pb-2 text-right font-medium">Active</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-800 border-t border-zinc-800">
+              {activityList.map((item) => (
+                <tr key={item.dateString} className={item.isToday ? "text-emerald-300" : "text-zinc-300"}>
+                  <th scope="row" className="py-2.5 font-medium">
+                    {item.dayLabel} <span className="font-mono text-zinc-400">{item.dateString.slice(5)}</span>
+                  </th>
+                  <td className="py-2.5 text-right font-mono">{item.totalLLCs}</td>
+                  <td className="py-2.5 text-right font-mono">{item.activeLLCs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
           {/* X-axis Labels */}
-          <div className="flex items-center justify-between gap-2 pt-3 text-xs border-t border-[#1f1f24] mt-2">
+          <div className="hidden sm:flex items-center justify-between gap-2 pt-3 text-xs border-t border-[#1f1f24] mt-2">
             {activityList.map((item, idx) => (
               <div key={idx} className="flex-1 text-center">
                 <span

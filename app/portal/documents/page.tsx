@@ -1,5 +1,7 @@
 "use client";
 
+import ResponsiveDialog from "@/app/components/ResponsiveDialog";
+
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -560,10 +562,10 @@ Authorized signature & cryptographic verification on file.
   }
 
   return (
-    <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8">
+    <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 py-6 sm:py-8">
       {/* Top Header */}
       <div
-        className={`mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b ${
+        className={`mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 sm:gap-4 sm:pb-6 border-b ${
           theme === "dark" ? "border-[#222222]" : "border-slate-200"
         }`}
       >
@@ -593,9 +595,9 @@ Authorized signature & cryptographic verification on file.
       </div>
 
       {/* Analytics Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
         <div
-          className={`p-4 rounded-xl border ${
+          className={`p-3 sm:p-4 rounded-xl border ${
             theme === "dark"
               ? "border-[#222222] bg-[#0c0c0e]"
               : "border-slate-200 bg-white shadow-xs"
@@ -616,7 +618,7 @@ Authorized signature & cryptographic verification on file.
         </div>
 
         <div
-          className={`p-4 rounded-xl border ${
+          className={`p-3 sm:p-4 rounded-xl border ${
             theme === "dark"
               ? "border-[#222222] bg-[#0c0c0e]"
               : "border-slate-200 bg-white shadow-xs"
@@ -633,7 +635,7 @@ Authorized signature & cryptographic verification on file.
         </div>
 
         <div
-          className={`p-4 rounded-xl border ${
+          className={`p-3 sm:p-4 rounded-xl border ${
             theme === "dark"
               ? "border-[#222222] bg-[#0c0c0e]"
               : "border-slate-200 bg-white shadow-xs"
@@ -650,7 +652,7 @@ Authorized signature & cryptographic verification on file.
         </div>
 
         <div
-          className={`p-4 rounded-xl border ${
+          className={`p-3 sm:p-4 rounded-xl border ${
             theme === "dark"
               ? "border-[#222222] bg-[#0c0c0e]"
               : "border-slate-200 bg-white shadow-xs"
@@ -669,14 +671,14 @@ Authorized signature & cryptographic verification on file.
 
       {/* Filter, Search & Sort Bar */}
       <div
-        className={`flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 p-3 rounded-xl border ${
+        className={`flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-4 sm:mb-6 p-3 rounded-xl border ${
           theme === "dark"
             ? "border-[#222222] bg-[#0c0c0e]"
             : "border-slate-200 bg-white shadow-xs"
         }`}
       >
         {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={() => setStatusFilter("all")}
@@ -726,11 +728,12 @@ Authorized signature & cryptographic verification on file.
         </div>
 
         {/* Search & Sort Controls */}
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1 sm:w-60">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+          <div className="relative min-w-0 flex-1 xl:w-52">
             <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label={t.searchPlaceholder}
               placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -744,9 +747,10 @@ Authorized signature & cryptographic verification on file.
 
           <div className="flex items-center gap-1.5">
             <select
+              aria-label={t.sortBy}
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "creationDate" | "endDate" | "title" | "status")}
-              className={`h-8 px-2.5 rounded-lg border text-xs outline-none cursor-pointer ${
+              className={`h-8 min-w-0 flex-1 sm:flex-none px-2.5 rounded-lg border text-xs outline-none cursor-pointer ${
                 theme === "dark"
                   ? "border-[#26262b] bg-[#141418] text-zinc-300 focus:border-zinc-400"
                   : "border-slate-300 bg-slate-50 text-slate-800 focus:border-slate-900"
@@ -783,7 +787,7 @@ Authorized signature & cryptographic verification on file.
         }`}
       >
         <div
-          className={`px-6 py-4 border-b flex items-center justify-between ${
+          className={`px-3.5 sm:px-6 py-4 border-b flex flex-wrap gap-2 items-center justify-between ${
             theme === "dark" ? "border-[#1e1e24]" : "border-slate-100"
           }`}
         >
@@ -810,7 +814,7 @@ Authorized signature & cryptographic verification on file.
               return (
                 <div
                   key={docId}
-                  className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
+                  className={`p-3.5 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 transition-colors ${
                     theme === "dark" ? "hover:bg-[#111115]" : "hover:bg-slate-50"
                   }`}
                 >
@@ -879,9 +883,9 @@ Authorized signature & cryptographic verification on file.
                       </div>
 
                       {/* File Details Subtitle */}
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-zinc-400">
+                      <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-zinc-400">
                         {doc.fileName && (
-                          <span className="inline-flex items-center gap-1 font-mono text-zinc-300">
+                          <span className="inline-flex min-w-0 max-w-full items-center gap-1 font-mono text-zinc-300">
                             <Paperclip className="w-3 h-3 text-zinc-400" />
                             <span className="truncate max-w-[220px]">{doc.fileName}</span>
                           </span>
@@ -928,7 +932,7 @@ Authorized signature & cryptographic verification on file.
                   </div>
 
                   {/* Actions: Edit, Delete, Download */}
-                  <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 xl:self-center shrink-0">
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(doc)}
@@ -961,10 +965,11 @@ Authorized signature & cryptographic verification on file.
                           ? "border-[#2c2c34] bg-[#16161a] hover:bg-emerald-950/40 hover:text-emerald-300 hover:border-emerald-800 text-zinc-300"
                           : "border-slate-300 bg-white hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 text-slate-700 shadow-xs"
                       }`}
+                      aria-label={t.download}
                       title={t.download}
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">{t.download}</span>
+                      <span className="hidden min-[360px]:inline">{t.download}</span>
                     </button>
                   </div>
                 </div>
@@ -976,9 +981,9 @@ Authorized signature & cryptographic verification on file.
 
       {/* CREATE DOCUMENT MODAL - REQUIRED FILE UPLOAD ON CLOUDFLARE */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <ResponsiveDialog label={t.newDocument} onDismiss={() => setIsCreateModalOpen(false)}>
           <div
-            className={`relative w-full max-w-lg rounded-xl border p-6 shadow-2xl max-h-[90vh] overflow-y-auto ${
+            className={`relative w-full max-w-lg dialog-panel rounded-xl border p-6 shadow-2xl dialog-panel-limit overflow-y-auto ${
               theme === "dark" ? "border-[#2a2a30] bg-[#0f0f12] text-white" : "border-slate-200 bg-white text-slate-900"
             }`}
           >
@@ -994,7 +999,8 @@ Authorized signature & cryptographic verification on file.
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(false)}
-                className="text-zinc-400 hover:text-zinc-200 p-1 rounded-md transition-colors cursor-pointer"
+                aria-label="Close dialog"
+                className="dialog-close text-zinc-400 hover:text-zinc-200 p-1 rounded-md transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1074,7 +1080,8 @@ Authorized signature & cryptographic verification on file.
                     </button>
                   </div>
                 ) : (
-                  <div
+                  <button
+                    type="button"
                     onDragOver={(e) => {
                       e.preventDefault();
                       setIsDraggingCreate(true);
@@ -1087,7 +1094,7 @@ Authorized signature & cryptographic verification on file.
                       if (file) handleCreateFileSelect(file);
                     }}
                     onClick={() => createFileInputRef.current?.click()}
-                    className={`p-5 rounded-lg border-2 border-dashed text-center transition-all cursor-pointer ${
+                    className={`w-full p-5 rounded-lg border-2 border-dashed text-center transition-all cursor-pointer ${
                       isDraggingCreate
                         ? "border-emerald-500 bg-emerald-950/20"
                         : theme === "dark"
@@ -1096,13 +1103,13 @@ Authorized signature & cryptographic verification on file.
                     }`}
                   >
                     <Upload className="w-6 h-6 text-emerald-500 mx-auto mb-1.5" />
-                    <p className={`text-xs font-semibold ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
+                    <span className={`block text-xs font-semibold ${theme === "dark" ? "text-white" : "text-slate-900"}`}>
                       {t.clickToUpload}
-                    </p>
-                    <p className="text-[11px] text-zinc-400 mt-0.5">
+                    </span>
+                    <span className="block text-[11px] text-zinc-400 mt-0.5">
                       {t.fileHint}
-                    </p>
-                  </div>
+                    </span>
+                  </button>
                 )}
               </div>
 
@@ -1155,7 +1162,7 @@ Authorized signature & cryptographic verification on file.
                   {t.validityMethodLabel} <span className="text-rose-400">*</span>
                 </label>
 
-                <div className="grid grid-cols-2 gap-3 mb-3">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mb-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -1265,7 +1272,7 @@ Authorized signature & cryptographic verification on file.
               </div>
 
               <div
-                className={`flex items-center justify-end gap-3 pt-4 border-t ${
+                className={`flex flex-wrap items-center justify-end gap-3 pt-4 border-t ${
                   theme === "dark" ? "border-[#222226]" : "border-slate-200"
                 }`}
               >
@@ -1297,14 +1304,14 @@ Authorized signature & cryptographic verification on file.
               </div>
             </form>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* EDIT DOCUMENT MODAL - REQUIRED FILE UPLOAD ON CLOUDFLARE */}
       {isEditModalOpen && editingDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <ResponsiveDialog label={t.modifyDocument} onDismiss={() => { setIsEditModalOpen(false); setEditingDoc(null); }}>
           <div
-            className={`relative w-full max-w-lg rounded-xl border p-6 shadow-2xl max-h-[90vh] overflow-y-auto ${
+            className={`relative w-full max-w-lg dialog-panel rounded-xl border p-6 shadow-2xl dialog-panel-limit overflow-y-auto ${
               theme === "dark" ? "border-[#2a2a30] bg-[#0f0f12] text-white" : "border-slate-200 bg-white text-slate-900"
             }`}
           >
@@ -1323,7 +1330,8 @@ Authorized signature & cryptographic verification on file.
                   setIsEditModalOpen(false);
                   setEditingDoc(null);
                 }}
-                className="text-zinc-400 hover:text-zinc-200 p-1 rounded-md transition-colors cursor-pointer"
+                aria-label="Close dialog"
+                className="dialog-close text-zinc-400 hover:text-zinc-200 p-1 rounded-md transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1433,7 +1441,8 @@ Authorized signature & cryptographic verification on file.
                       </button>
                     </div>
 
-                    <div
+                    <button
+                      type="button"
                       onDragOver={(e) => {
                         e.preventDefault();
                         setIsDraggingEdit(true);
@@ -1446,7 +1455,7 @@ Authorized signature & cryptographic verification on file.
                         if (file) handleEditFileSelect(file);
                       }}
                       onClick={() => editFileInputRef.current?.click()}
-                      className={`p-3 rounded-md border border-dashed text-center transition-all cursor-pointer ${
+                      className={`w-full p-3 rounded-md border border-dashed text-center transition-all cursor-pointer ${
                         isDraggingEdit
                           ? "border-blue-500 bg-blue-950/20"
                           : theme === "dark"
@@ -1454,10 +1463,10 @@ Authorized signature & cryptographic verification on file.
                           : "border-slate-300 hover:border-slate-500 bg-white"
                       }`}
                     >
-                      <p className="text-[11px] text-zinc-400">
+                      <span className="block text-[11px] text-zinc-400">
                         {t.dropFileHere}
-                      </p>
-                    </div>
+                      </span>
+                    </button>
                   </div>
                 )}
               </div>
@@ -1510,7 +1519,7 @@ Authorized signature & cryptographic verification on file.
                   {t.validityMethodLabel} <span className="text-rose-400">*</span>
                 </label>
 
-                <div className="grid grid-cols-2 gap-3 mb-3">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mb-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -1620,7 +1629,7 @@ Authorized signature & cryptographic verification on file.
               </div>
 
               <div
-                className={`flex items-center justify-end gap-3 pt-4 border-t ${
+                className={`flex flex-wrap items-center justify-end gap-3 pt-4 border-t ${
                   theme === "dark" ? "border-[#222226]" : "border-slate-200"
                 }`}
               >
@@ -1655,14 +1664,14 @@ Authorized signature & cryptographic verification on file.
               </div>
             </form>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* DELETE CONFIRMATION MODAL */}
       {docToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <ResponsiveDialog label={t.deleteConfirmTitle} onDismiss={() => setDocToDelete(null)}>
           <div
-            className={`relative w-full max-w-md rounded-xl border p-6 shadow-2xl ${
+            className={`relative w-full max-w-md dialog-panel rounded-xl border p-6 shadow-2xl ${
               theme === "dark" ? "border-[#2a2a30] bg-[#0f0f12] text-white" : "border-slate-200 bg-white text-slate-900"
             }`}
           >
@@ -1676,7 +1685,7 @@ Authorized signature & cryptographic verification on file.
                 &ldquo;{docToDelete.title}&rdquo;
               </span>
             </p>
-            <div className="flex items-center justify-end gap-3 mt-6">
+            <div className="flex flex-wrap items-center justify-end gap-3 mt-6">
               <button
                 type="button"
                 onClick={() => setDocToDelete(null)}
@@ -1705,7 +1714,7 @@ Authorized signature & cryptographic verification on file.
               </button>
             </div>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
     </div>
   );

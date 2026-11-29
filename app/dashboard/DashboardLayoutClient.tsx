@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import useMobileNavigation from "@/app/components/useMobileNavigation";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -31,7 +32,7 @@ export default function DashboardLayoutClient({
   const pathname = usePathname();
   const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { open: mobileMenuOpen, setOpen: setMobileMenuOpen, trigger, closeButton } = useMobileNavigation();
 
   const { t } = useLanguage();
   const { theme } = useTheme();
@@ -67,7 +68,7 @@ export default function DashboardLayoutClient({
 
   return (
     <div
-      className={`min-h-screen flex flex-col md:flex-row font-sans transition-colors ${
+      className={`responsive-app min-h-dvh flex flex-col lg:flex-row font-sans transition-colors ${
         theme === "dark"
           ? "bg-black text-[#ededed] selection:bg-white selection:text-black"
           : "bg-slate-50 text-slate-900 selection:bg-slate-900 selection:text-white"
@@ -75,7 +76,8 @@ export default function DashboardLayoutClient({
     >
       {/* Mobile Top Header */}
       <div
-        className={`md:hidden flex items-center justify-between px-4 py-3 border-b ${
+        inert={mobileMenuOpen}
+        className={`workspace-header lg:hidden flex items-center justify-between px-4 py-2 border-b sticky top-0 z-30 ${
           theme === "dark"
             ? "border-[#222222] bg-[#0a0a0a] text-white"
             : "border-slate-200 bg-white text-slate-900 shadow-xs"
@@ -96,8 +98,11 @@ export default function DashboardLayoutClient({
         <div className="flex items-center gap-2">
           <button
             type="button"
+            ref={trigger}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-1.5 rounded-lg border ${
+            aria-expanded={mobileMenuOpen}
+            aria-controls="admin-navigation"
+            className={`size-11 grid place-items-center rounded-lg border ${
               theme === "dark"
                 ? "border-[#333333] text-zinc-400 hover:text-white"
                 : "border-slate-300 text-slate-600 hover:text-slate-900"
@@ -111,11 +116,13 @@ export default function DashboardLayoutClient({
 
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-0 left-0 z-40 h-screen w-64 border-r flex flex-col justify-between transition-transform duration-200 ease-in-out ${
+        id="admin-navigation"
+        data-mobile-open={mobileMenuOpen}
+        className={`workspace-sidebar fixed lg:sticky top-0 left-0 z-50 h-dvh w-64 max-w-[90vw] shrink-0 overflow-y-auto border-r flex flex-col justify-between transition-transform duration-200 ease-in-out ${
           theme === "dark"
             ? "bg-[#0a0a0a] border-[#222222] text-[#ededed]"
             : "bg-white border-slate-200 text-slate-900 shadow-xs"
-        } ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
+        } ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
         <div className="flex flex-col flex-1">
           {/* Brand header */}
@@ -149,8 +156,9 @@ export default function DashboardLayoutClient({
             {/* Close button on mobile */}
             <button
               type="button"
+              ref={closeButton}
               onClick={() => setMobileMenuOpen(false)}
-              className="md:hidden text-zinc-400 hover:text-white"
+              className="lg:hidden grid size-11 shrink-0 place-items-center rounded-lg text-zinc-400 hover:text-white"
               aria-label="Close menu"
             >
               <X className="w-4 h-4" />
@@ -174,7 +182,7 @@ export default function DashboardLayoutClient({
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex items-center gap-3 px-3 py-2.5 min-h-11 rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? theme === "dark"
                         ? "bg-white text-black font-semibold shadow-sm"
@@ -249,13 +257,13 @@ export default function DashboardLayoutClient({
         <div
           role="presentation"
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"
         />
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-h-screen">
-        <main className="flex-1 p-6 md:p-8">{children}</main>
+      <div inert={mobileMenuOpen} className="flex-1 min-w-0 flex flex-col">
+        <main className="flex-1 min-w-0 px-4 py-6 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );

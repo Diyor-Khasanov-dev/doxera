@@ -1,5 +1,7 @@
 "use client";
 
+import ResponsiveDialog from "@/app/components/ResponsiveDialog";
+
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
   Building2,
@@ -591,21 +593,18 @@ Timestamp:          ${new Date().toISOString()}
   }, [llcDocs, docFilter]);
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
+    <div className="space-y-5 sm:space-y-8 max-w-7xl mx-auto">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222222]">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-[#222222]">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <Building2 className="w-6 h-6 text-zinc-400" />
+              <Building2 className="w-6 h-6 shrink-0 text-zinc-400" />
               <span>LLC Management & Credentials</span>
             </h1>
-            <span className="text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">
-              Verified Records
-            </span>
           </div>
           <p className="text-sm text-zinc-400">
-            Create and manage registered LLC entities, configure client portal access credentials, and manage vault documents with integrated files.
+            Manage LLC records, portal access, and corporate documents.
           </p>
         </div>
 
@@ -616,7 +615,7 @@ Timestamp:          ${new Date().toISOString()}
               resetForm();
               setCreateModalOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-all shadow-sm cursor-pointer"
+            className="flex w-full sm:w-auto items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-all shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Register New LLC</span>
@@ -632,7 +631,8 @@ Timestamp:          ${new Date().toISOString()}
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search LLC by name, username, code, or EIN..."
+            aria-label="Search LLCs"
+            placeholder="Search by name, login, code or EIN"
             className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#27272a] bg-[#121214] text-xs text-white placeholder-zinc-500 outline-none focus:border-white transition-colors"
           />
         </div>
@@ -640,6 +640,7 @@ Timestamp:          ${new Date().toISOString()}
         <div className="flex flex-wrap items-center gap-2">
           {/* Status Filter */}
           <select
+            aria-label="Filter LLCs by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="h-9 px-3 rounded-lg border border-[#27272a] bg-[#121214] text-xs text-zinc-300 outline-none focus:border-white transition-colors cursor-pointer"
@@ -664,27 +665,27 @@ Timestamp:          ${new Date().toISOString()}
       {/* Main LLC Data Table */}
       <div className="rounded-xl border border-[#222222] bg-[#0c0c0e] overflow-hidden shadow-2xl">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-[#222222] bg-[#101014] text-zinc-400 font-medium">
-                <th className="py-3 px-4">Entity & Reference</th>
-                <th className="py-3 px-4">Portal Login</th>
-                <th className="py-3 px-4">Documents</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+          <table className="entity-table w-full text-left border-collapse text-xs" role="table" aria-label="Registered LLCs">
+            <thead role="rowgroup">
+              <tr role="row" className="border-b border-[#222222] bg-[#101014] text-zinc-400 font-medium">
+                <th role="columnheader" scope="col" className="py-3 px-4">Entity & Reference</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">Portal Login</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">Documents</th>
+                <th role="columnheader" scope="col" className="py-3 px-4">Status</th>
+                <th role="columnheader" scope="col" className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1b1b1e]">
+            <tbody role="rowgroup" className="divide-y divide-[#1b1b1e]">
               {isLoading && llcs.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-12 text-center text-zinc-500">
+                <tr role="row">
+                  <td role="cell" colSpan={5} className="py-12 text-center text-zinc-500">
                     <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2 text-zinc-400" />
                     <span>Loading registered LLCs...</span>
                   </td>
                 </tr>
               ) : filteredLLCs.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-12 text-center text-zinc-500">
+                <tr role="row">
+                  <td role="cell" colSpan={5} className="py-12 text-center text-zinc-500">
                     <Building2 className="w-8 h-8 text-zinc-600 mx-auto mb-2" />
                     <p className="text-zinc-400 font-medium">No LLC entities found.</p>
                     <p className="text-[11px] text-zinc-600 mt-1">
@@ -696,17 +697,17 @@ Timestamp:          ${new Date().toISOString()}
                 </tr>
               ) : (
                 filteredLLCs.map((item) => (
-                  <tr
+                  <tr role="row"
                     key={item._id || item.llcId}
                     className="hover:bg-[#141418] transition-colors group"
                   >
                     {/* Entity Details */}
-                    <td className="py-3.5 px-4">
+                    <td role="cell" className="entity-identity py-3.5 px-4">
                       <div className="flex flex-col">
                         <span className="font-semibold text-white group-hover:text-emerald-400 transition-colors">
                           {item.companyName}
                         </span>
-                        <div className="flex items-center gap-2 mt-0.5 text-zinc-500 text-[11px]">
+                        <div className="flex flex-wrap items-center gap-x-2 mt-0.5 text-zinc-500 text-[11px]">
                           <span className="font-mono text-zinc-400">{item.llcId}</span>
                           <span>&middot;</span>
                           <span>EIN: {item.ein}</span>
@@ -715,9 +716,9 @@ Timestamp:          ${new Date().toISOString()}
                     </td>
 
                     {/* Portal Login Credentials */}
-                    <td className="py-3.5 px-4">
+                    <td role="cell" className="entity-login py-3.5 px-4">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono bg-[#16161a] border border-[#28282e] px-2 py-0.5 rounded text-zinc-200">
+                        <span className="min-w-0 [overflow-wrap:anywhere] font-mono bg-[#16161a] border border-[#28282e] px-2 py-0.5 rounded text-zinc-200">
                           {item.username}
                         </span>
                         <button
@@ -735,7 +736,7 @@ Timestamp:          ${new Date().toISOString()}
                     </td>
 
                     {/* Documents Vault Button */}
-                    <td className="py-3.5 px-4">
+                    <td role="cell" className="entity-documents py-3.5 px-4">
                       <button
                         type="button"
                         onClick={() => openDocumentsModal(item)}
@@ -749,7 +750,7 @@ Timestamp:          ${new Date().toISOString()}
                     </td>
 
                     {/* Status */}
-                    <td className="py-3.5 px-4">
+                    <td role="cell" className="entity-status py-3.5 px-4">
                       <span
                         className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                           item.status === "active"
@@ -764,13 +765,13 @@ Timestamp:          ${new Date().toISOString()}
                     </td>
 
                     {/* Action buttons */}
-                    <td className="py-3.5 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1.5">
+                    <td role="cell" className="entity-actions py-3.5 px-4 text-right">
+                      <div className="flex flex-wrap items-center lg:justify-end gap-1.5">
                         {/* Manage Documents */}
                         <button
                           type="button"
                           onClick={() => openDocumentsModal(item)}
-                          className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
+                          className="hidden min-[75rem]:inline-flex p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer"
                           title="Manage Documents & Files"
                         >
                           <FileText className="w-3.5 h-3.5" />
@@ -784,20 +785,22 @@ Timestamp:          ${new Date().toISOString()}
                             setNewPasswordInput("");
                             setCredentialsModalOpen(true);
                           }}
-                          className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-amber-400 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-amber-400 transition-colors cursor-pointer"
                           title="Manage Login Credentials"
                         >
                           <Key className="w-3.5 h-3.5" />
+                          <span className="min-[75rem]:hidden">Login</span>
                         </button>
 
                         {/* Edit LLC */}
                         <button
                           type="button"
                           onClick={() => openEditModal(item)}
-                          className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                           title="Edit LLC"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
+                          <span className="min-[75rem]:hidden">Edit</span>
                         </button>
 
                         {/* Delete LLC */}
@@ -807,10 +810,11 @@ Timestamp:          ${new Date().toISOString()}
                             setSelectedLLC(item);
                             setDeleteModalOpen(true);
                           }}
-                          className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-red-400 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-red-400 transition-colors cursor-pointer"
                           title="Delete LLC"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
+                          <span className="min-[75rem]:hidden">Delete</span>
                         </button>
                       </div>
                     </td>
@@ -827,7 +831,7 @@ Timestamp:          ${new Date().toISOString()}
             Showing <span className="text-zinc-300 font-medium">{filteredLLCs.length}</span> of{" "}
             <span className="text-zinc-300 font-medium">{llcs.length}</span> total entities
           </div>
-          <div className="flex items-center gap-3">
+          <div className="hidden sm:flex flex-wrap items-center gap-3">
             <span>LLC Portal login URL: <span className="font-mono text-zinc-400">/login</span></span>
             <span className="text-zinc-600">&middot;</span>
             <span>Target Panel: <span className="font-mono text-zinc-400">/portal</span></span>
@@ -837,8 +841,8 @@ Timestamp:          ${new Date().toISOString()}
 
       {/* CREATE LLC MODAL */}
       {createModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <ResponsiveDialog label={"Register new LLC"} onDismiss={() => setCreateModalOpen(false)}>
+          <div className="w-full max-w-xl dialog-panel rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl relative dialog-panel-limit overflow-y-auto">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#222222]">
               <div className="flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-white" />
@@ -847,7 +851,8 @@ Timestamp:          ${new Date().toISOString()}
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Close dialog"
+                className="dialog-close text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -861,8 +866,9 @@ Timestamp:          ${new Date().toISOString()}
 
             <form onSubmit={handleCreateSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block text-zinc-400 mb-1 font-medium">Company Name *</label>
+                <label htmlFor="create-llc-company" className="block text-zinc-400 mb-1 font-medium">Company Name *</label>
                 <input
+                  id="create-llc-company"
                   type="text"
                   required
                   value={formData.companyName}
@@ -873,8 +879,9 @@ Timestamp:          ${new Date().toISOString()}
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-medium">Login *</label>
+                <label htmlFor="create-llc-login" className="block text-zinc-400 mb-1 font-medium">Login *</label>
                 <input
+                  id="create-llc-login"
                   type="text"
                   required
                   value={formData.username}
@@ -885,9 +892,10 @@ Timestamp:          ${new Date().toISOString()}
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-medium">Password *</label>
+                <label htmlFor="create-llc-password" className="block text-zinc-400 mb-1 font-medium">Password *</label>
                 <div className="relative">
                   <input
+                    id="create-llc-password"
                     type={showPassword ? "text" : "password"}
                     required
                     minLength={6}
@@ -907,8 +915,9 @@ Timestamp:          ${new Date().toISOString()}
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-medium">Status</label>
+                <label htmlFor="create-llc-status" className="block text-zinc-400 mb-1 font-medium">Status</label>
                 <select
+                  id="create-llc-status"
                   value={formData.status}
                   onChange={(e) =>
                     setFormData({ ...formData, status: e.target.value as "active" | "pending" | "suspended" })
@@ -940,13 +949,13 @@ Timestamp:          ${new Date().toISOString()}
               </div>
             </form>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* EDIT LLC MODAL */}
       {editModalOpen && selectedLLC && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <ResponsiveDialog label={"Edit LLC"} onDismiss={() => setEditModalOpen(false)}>
+          <div className="w-full max-w-xl dialog-panel rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl relative dialog-panel-limit overflow-y-auto">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#222222]">
               <div className="flex items-center gap-2">
                 <Edit2 className="w-5 h-5 text-white" />
@@ -955,7 +964,8 @@ Timestamp:          ${new Date().toISOString()}
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Close dialog"
+                className="dialog-close text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1044,13 +1054,13 @@ Timestamp:          ${new Date().toISOString()}
               </div>
             </form>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* CREDENTIALS RESET MODAL */}
       {credentialsModalOpen && selectedLLC && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl relative">
+        <ResponsiveDialog label={"Manage login credentials"} onDismiss={() => setCredentialsModalOpen(false)}>
+          <div className="w-full max-w-md dialog-panel rounded-xl border border-[#222222] bg-[#0c0c0e] p-6 shadow-2xl relative">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#222222]">
               <div className="flex items-center gap-2">
                 <Key className="w-5 h-5 text-amber-400" />
@@ -1059,7 +1069,8 @@ Timestamp:          ${new Date().toISOString()}
               <button
                 type="button"
                 onClick={() => setCredentialsModalOpen(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Close dialog"
+                className="dialog-close text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1117,13 +1128,13 @@ Timestamp:          ${new Date().toISOString()}
               </div>
             </form>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* DELETE CONFIRMATION MODAL */}
       {deleteModalOpen && selectedLLC && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-xl border border-red-900/40 bg-[#0c0c0e] p-6 shadow-2xl relative">
+        <ResponsiveDialog label={"Delete LLC"} onDismiss={() => setDeleteModalOpen(false)}>
+          <div className="w-full max-w-md dialog-panel rounded-xl border border-red-900/40 bg-[#0c0c0e] p-6 shadow-2xl relative">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-9 h-9 rounded-full bg-red-950/60 border border-red-800/60 flex items-center justify-center text-red-400">
                 <AlertTriangle className="w-5 h-5" />
@@ -1157,21 +1168,21 @@ Timestamp:          ${new Date().toISOString()}
               </button>
             </div>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* LLC DOCUMENTS VAULT MODAL (ADMIN) */}
       {documentsModalOpen && selectedLLCForDocs && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-          <div className="w-full max-w-4xl rounded-xl border border-[#26262b] bg-[#0c0c0e] p-6 shadow-2xl relative max-h-[90vh] flex flex-col">
+        <ResponsiveDialog label={"Documents vault"} onDismiss={() => setDocumentsModalOpen(false)}>
+          <div className="w-full max-w-4xl dialog-panel rounded-xl border border-[#26262b] bg-[#0c0c0e] p-6 shadow-2xl relative dialog-panel-limit flex flex-col">
             {/* Top header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#222226]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#222226]">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-white flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-white flex flex-wrap items-center gap-2 [overflow-wrap:anywhere]">
                     <span>Documents Vault: {selectedLLCForDocs.companyName}</span>
                     <span className="text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-mono">
                       {selectedLLCForDocs.llcId}
@@ -1195,7 +1206,8 @@ Timestamp:          ${new Date().toISOString()}
                 <button
                   type="button"
                   onClick={() => setDocumentsModalOpen(false)}
-                  className="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer"
+                  aria-label="Close dialog"
+                  className="dialog-close p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1203,7 +1215,7 @@ Timestamp:          ${new Date().toISOString()}
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-2 py-3 border-b border-[#1f1f24] text-xs">
+            <div className="flex flex-wrap items-center gap-2 py-3 border-b border-[#1f1f24] text-xs">
               <span className="text-zinc-500 text-[11px] uppercase tracking-wider font-medium">Status:</span>
               <button
                 type="button"
@@ -1244,7 +1256,7 @@ Timestamp:          ${new Date().toISOString()}
             </div>
 
             {/* Documents List */}
-            <div className="flex-1 overflow-y-auto divide-y divide-[#1e1e24] my-2 pr-1">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain divide-y divide-[#1e1e24] my-2 pr-1">
               {isLoadingDocs ? (
                 <div className="py-12 text-center text-zinc-500 text-xs">
                   <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2 text-zinc-400" />
@@ -1361,14 +1373,14 @@ Timestamp:          ${new Date().toISOString()}
               )}
             </div>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* ADMIN CREATE / EDIT DOCUMENT SUB-MODAL */}
       {docSubModalOpen && selectedLLCForDocs && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-xl border border-[#2a2a30] bg-[#0f0f12] p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-[#222226]">
+        <ResponsiveDialog label={docSubModalOpen === "create" ? "Add corporate document" : "Modify corporate document"} onDismiss={() => setDocSubModalOpen(null)}>
+          <div className="w-full max-w-lg dialog-panel rounded-xl border border-[#2a2a30] bg-[#0f0f12] p-6 shadow-2xl relative dialog-panel-limit overflow-y-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#222226]">
               <div className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-emerald-400" />
                 <h3 className="text-base font-semibold text-white">
@@ -1378,7 +1390,8 @@ Timestamp:          ${new Date().toISOString()}
               <button
                 type="button"
                 onClick={() => setDocSubModalOpen(null)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Close dialog"
+                className="dialog-close text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1436,7 +1449,8 @@ Timestamp:          ${new Date().toISOString()}
                     </button>
                   </div>
                 ) : (
-                  <div
+                  <button
+                    type="button"
                     onDragOver={(e) => {
                       e.preventDefault();
                       setIsDraggingAdminDoc(true);
@@ -1449,16 +1463,16 @@ Timestamp:          ${new Date().toISOString()}
                       if (f) handleAdminDocFileSelect(f);
                     }}
                     onClick={() => adminDocFileInputRef.current?.click()}
-                    className={`p-4 rounded-lg border-2 border-dashed text-center transition-all cursor-pointer ${
+                    className={`w-full p-4 rounded-lg border-2 border-dashed text-center transition-all cursor-pointer ${
                       isDraggingAdminDoc
                         ? "border-emerald-500 bg-emerald-950/20"
                         : "border-[#2a2a30] hover:border-zinc-500 bg-[#141418]"
                     }`}
                   >
                     <Upload className="w-5 h-5 text-zinc-400 mx-auto mb-1" />
-                    <p className="text-xs text-white font-medium">Click to attach file or drag & drop</p>
-                    <p className="text-[10px] text-zinc-500">PDF, DOCX, Images up to 25MB</p>
-                  </div>
+                    <span className="block text-xs text-white font-medium">Click to attach file or drag & drop</span>
+                    <span className="block text-[10px] text-zinc-500">PDF, DOCX, Images up to 25MB</span>
+                  </button>
                 )}
               </div>
 
@@ -1496,7 +1510,7 @@ Timestamp:          ${new Date().toISOString()}
               {/* Validity Method */}
               <div>
                 <label className="block text-zinc-300 font-medium mb-1.5">Validity Method *</label>
-                <div className="grid grid-cols-2 gap-2 mb-2">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2 mb-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -1582,7 +1596,7 @@ Timestamp:          ${new Date().toISOString()}
               </div>
             </form>
           </div>
-        </div>
+        </ResponsiveDialog>
       )}
     </div>
   );

@@ -179,7 +179,7 @@ export default function SettingsClient() {
             <span>Loading admin profile...</span>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6 text-xs">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 lg:p-8 space-y-6 text-xs">
             {/* Name Field */}
             <div className="space-y-1.5">
               <label
@@ -313,7 +313,7 @@ export default function SettingsClient() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                className="flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-all shadow-sm cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? (
                   <Loader2 className="w-4 h-4 animate-spin text-black" />

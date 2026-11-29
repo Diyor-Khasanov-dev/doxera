@@ -47,7 +47,7 @@ export default function LoginPage() {
 
   return (
     <div
-      className={`min-h-screen w-full flex flex-col justify-between relative overflow-hidden font-sans transition-colors ${
+      className={`responsive-app min-h-dvh w-full flex flex-col justify-between relative overflow-hidden font-sans transition-colors ${
         theme === "dark"
           ? "bg-black text-[#ededed] selection:bg-white selection:text-black"
           : "bg-slate-50 text-slate-900 selection:bg-slate-900 selection:text-white"
@@ -59,7 +59,7 @@ export default function LoginPage() {
 
       {/* Top minimal header */}
       <header
-        className={`relative z-10 w-full px-6 py-4 flex items-center justify-between border-b backdrop-blur-md ${
+        className={`relative z-10 w-full px-4 py-4 sm:px-6 flex items-center justify-between border-b backdrop-blur-md ${
           theme === "dark" ? "border-[#222222]/60" : "border-slate-200 bg-white/70 shadow-xs"
         }`}
       >
@@ -74,15 +74,6 @@ export default function LoginPage() {
             <path d="M37.5 0L75 65H0L37.5 0Z" />
           </svg>
           <span className="text-sm font-semibold tracking-tight">Doxera</span>
-          <span
-            className={`text-xs px-2 py-0.5 rounded-full border ${
-              theme === "dark"
-                ? "bg-[#1c1c1c] text-[#888888] border-[#333333]"
-                : "bg-slate-100 text-slate-600 border-slate-300"
-            }`}
-          >
-            Security
-          </span>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -94,11 +85,11 @@ export default function LoginPage() {
       </header>
 
       {/* Main card container */}
-      <main className="relative z-10 flex flex-1 items-center justify-center p-4 sm:p-6">
+      <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-6 sm:p-6">
         <div className="w-full max-w-[400px]">
           {/* Card */}
           <div
-            className={`rounded-2xl border p-8 shadow-2xl transition-all duration-200 backdrop-blur-xl ${
+            className={`rounded-2xl border p-5 sm:p-8 shadow-2xl transition-all duration-200 backdrop-blur-xl ${
               theme === "dark"
                 ? "border-[#222222] bg-[#0a0a0a]/90 text-[#ededed]"
                 : "border-slate-200 bg-white/95 text-slate-900 shadow-xl"
@@ -159,7 +150,7 @@ export default function LoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="admin or apexdynamics"
-                  className={`w-full h-10 px-3 rounded-lg border text-xs outline-none transition-colors ${
+                  className={`w-full h-11 px-3 rounded-lg border text-xs outline-none transition-colors ${
                     theme === "dark"
                       ? "border-[#28282e] bg-[#141418] text-white placeholder-zinc-500 focus:border-white"
                       : "border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:border-slate-900 focus:bg-white"
@@ -186,7 +177,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className={`w-full h-10 pl-3 pr-10 rounded-lg border text-xs font-mono outline-none transition-colors ${
+                    className={`w-full h-11 pl-3 pr-12 rounded-lg border text-xs font-mono outline-none transition-colors ${
                       theme === "dark"
                         ? "border-[#28282e] bg-[#141418] text-white placeholder-zinc-500 focus:border-white"
                         : "border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:border-slate-900 focus:bg-white"
@@ -195,7 +186,7 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 transition-colors p-1"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 grid size-11 place-items-center text-zinc-400 hover:text-zinc-200 transition-colors p-1"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
@@ -210,7 +201,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full h-10 mt-2 flex items-center justify-center gap-2 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-50 ${
+                className={`w-full h-11 mt-2 flex items-center justify-center gap-2 rounded-lg text-xs font-medium transition-all cursor-pointer disabled:opacity-50 ${
                   theme === "dark"
                     ? "bg-white text-black hover:bg-zinc-200"
                     : "bg-slate-900 text-white hover:bg-slate-800 shadow-sm"
@@ -235,16 +226,11 @@ export default function LoginPage() {
 
       {/* Minimal Footer */}
       <footer
-        className={`relative z-10 w-full px-6 py-4 border-t text-center text-xs flex flex-col sm:flex-row items-center justify-between gap-2 ${
+        className={`relative z-10 w-full px-4 py-4 sm:px-6 border-t text-center text-xs flex flex-col sm:flex-row items-center justify-between gap-2 ${
           theme === "dark" ? "border-[#222222]/60 text-zinc-500" : "border-slate-200 text-slate-500"
         }`}
       >
         <div>&copy; 2026 Doxera Enterprise Systems. All rights reserved.</div>
-        <div className="flex items-center gap-4">
-          <span>Privacy Policy</span>
-          <span>Terms of Service</span>
-          <span>Status</span>
-        </div>
       </footer>
     </div>
   );

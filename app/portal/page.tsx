@@ -197,7 +197,7 @@ Authorized signature & cryptographic verification on file.
   const isDark = theme === "dark";
 
   return (
-    <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+    <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Top Header */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b ${
@@ -205,7 +205,7 @@ Authorized signature & cryptographic verification on file.
         }`}
       >
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <h1
               className={`text-2xl font-bold tracking-tight ${
                 isDark ? "text-white" : "text-slate-900"
@@ -245,10 +245,10 @@ Authorized signature & cryptographic verification on file.
         </div>
 
         {/* Quick action shortcuts */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/portal/settings"
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border transition-all ${
+            className={`touch-target flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border transition-all ${
               isDark
                 ? "border-[#2e2e34] bg-[#121214] text-zinc-300 hover:text-white hover:border-zinc-500"
                 : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 shadow-2xs"
@@ -259,7 +259,7 @@ Authorized signature & cryptographic verification on file.
           </Link>
           <Link
             href="/portal/documents"
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all shadow-xs ${
+            className={`touch-target flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all shadow-xs ${
               isDark
                 ? "bg-white text-black hover:bg-zinc-200"
                 : "bg-slate-900 text-white hover:bg-slate-800"
@@ -273,7 +273,7 @@ Authorized signature & cryptographic verification on file.
       </div>
 
       {/* Real Metrics Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
         {/* Total Documents */}
         <div
           className={`p-5 rounded-xl border transition-all relative overflow-hidden group shadow-xs ${
@@ -404,10 +404,10 @@ Authorized signature & cryptographic verification on file.
       </div>
 
       {/* Main Content Area: Recent Documents + Entity Information */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Left Column: Recent Documents */}
         <div
-          className={`lg:col-span-2 rounded-xl border shadow-xs flex flex-col justify-between ${
+          className={`xl:col-span-2 rounded-xl border shadow-xs flex flex-col justify-between ${
             isDark ? "border-[#222222] bg-[#0c0c0e]" : "border-slate-200 bg-white"
           }`}
         >
