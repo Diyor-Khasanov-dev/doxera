@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, useState } from "react";
+import useMobileNavigation from "@/app/components/useMobileNavigation";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -29,7 +30,7 @@ export default function PortalLayoutClient({
 }: PortalLayoutClientProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { open: mobileMenuOpen, setOpen: setMobileMenuOpen, trigger, closeButton } = useMobileNavigation();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const { t } = useLanguage();
@@ -74,7 +75,7 @@ export default function PortalLayoutClient({
 
   return (
     <div
-      className={`min-h-screen flex flex-col md:flex-row font-sans transition-colors ${
+      className={`responsive-app min-h-dvh flex flex-col lg:flex-row font-sans transition-colors ${
         theme === "dark"
           ? "bg-black text-[#ededed] selection:bg-white selection:text-black"
           : "bg-slate-50 text-slate-900 selection:bg-slate-900 selection:text-white"
@@ -82,13 +83,14 @@ export default function PortalLayoutClient({
     >
       {/* Mobile Header Bar */}
       <div
-        className={`md:hidden flex items-center justify-between border-b px-4 py-3 sticky top-0 z-40 backdrop-blur-md ${
+        inert={mobileMenuOpen}
+        className={`workspace-header lg:hidden flex items-center justify-between border-b px-4 py-2 sticky top-0 z-40 backdrop-blur-md ${
           theme === "dark"
             ? "border-[#222222] bg-[#0a0a0c]/90 text-white"
             : "border-slate-200 bg-white/90 text-slate-900 shadow-xs"
         }`}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <svg
             className={`w-5 h-5 fill-current ${theme === "dark" ? "text-white" : "text-slate-900"}`}
             viewBox="0 0 75 65"
@@ -97,7 +99,7 @@ export default function PortalLayoutClient({
           >
             <path d="M37.5 0L75 65H0L37.5 0Z" />
           </svg>
-          <span className="font-bold text-sm tracking-tight truncate max-w-[140px]">
+          <span className="font-bold text-sm tracking-tight truncate">
             {user.companyName || user.username}
           </span>
         </div>
@@ -105,8 +107,11 @@ export default function PortalLayoutClient({
         <div className="flex items-center gap-2">
           <button
             type="button"
+            ref={trigger}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-1.5 rounded-lg border ${
+            aria-expanded={mobileMenuOpen}
+            aria-controls="portal-navigation"
+            className={`size-11 grid place-items-center rounded-lg border ${
               theme === "dark"
                 ? "border-[#222222] text-zinc-400 hover:text-white"
                 : "border-slate-300 text-slate-600 hover:text-slate-900"
@@ -120,7 +125,9 @@ export default function PortalLayoutClient({
 
       {/* Sidebar for Desktop & Mobile Overlay */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 border-r flex flex-col justify-between transition-transform duration-200 ease-in-out md:static md:translate-x-0 ${
+        id="portal-navigation"
+        data-mobile-open={mobileMenuOpen}
+        className={`workspace-sidebar fixed inset-y-0 left-0 z-50 h-dvh w-64 max-w-[90vw] shrink-0 overflow-y-auto border-r flex flex-col justify-between transition-transform duration-200 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 ${
           theme === "dark"
             ? "border-[#1e1e24] bg-[#09090b] text-[#ededed]"
             : "border-slate-200 bg-white text-slate-900 shadow-xs"
@@ -165,8 +172,10 @@ export default function PortalLayoutClient({
 
             <button
               type="button"
+              ref={closeButton}
+              aria-label="Close navigation"
               onClick={() => setMobileMenuOpen(false)}
-              className="md:hidden text-zinc-400 hover:text-white"
+              className="lg:hidden grid size-11 shrink-0 place-items-center rounded-lg text-zinc-400 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
@@ -186,7 +195,8 @@ export default function PortalLayoutClient({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all ${
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-between px-3 py-2.5 min-h-11 rounded-lg text-sm font-medium transition-all ${
                       active
                         ? theme === "dark"
                           ? "bg-white text-black shadow-sm font-semibold"
@@ -281,12 +291,13 @@ export default function PortalLayoutClient({
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 md:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"
         />
       )}
 
       {/* Main Content Area */}
       <div
+        inert={mobileMenuOpen}
         className={`flex-1 min-w-0 flex flex-col transition-colors ${
           theme === "dark" ? "bg-black text-[#ededed]" : "bg-slate-50 text-slate-900"
         }`}

@@ -132,3 +132,160 @@ body {
 .light .app-ambient-glow {
   background: radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.03), transparent 70%);
 }
+
+/* Keep dialogs usable with browser chrome and the on-screen keyboard. */
+.responsive-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+}
+
+.responsive-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-panel-limit {
+  max-height: calc(100dvh - 2rem);
+}
+
+html:has(.responsive-dialog[open], .workspace-sidebar[data-mobile-open="true"]) {
+  overflow: hidden;
+}
+
+.workspace-sidebar {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+@media (width < 64rem) {
+  .workspace-header {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+
+  .workspace-sidebar {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .workspace-sidebar[data-mobile-open="false"] {
+    visibility: hidden;
+  }
+
+  .workspace-header {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+@media (width < 48rem), (pointer: coarse) {
+  .responsive-app {
+    overflow-wrap: anywhere;
+  }
+
+  .responsive-app :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .responsive-app :is(button, a.touch-target) {
+    min-height: 44px;
+  }
+
+  .responsive-app button:is([aria-label], [title]) {
+    min-width: 44px;
+  }
+
+  .responsive-dialog {
+    max-width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .responsive-dialog .dialog-panel {
+    padding: 1rem;
+  }
+
+  .dialog-panel-limit {
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+
+@media (width < 75rem) {
+  .entity-table,
+  .entity-table tbody {
+    display: block;
+  }
+
+  .entity-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .entity-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .entity-table tbody td {
+    padding: 0;
+  }
+
+  .entity-table .entity-identity,
+  .entity-table .entity-actions,
+  .entity-table td[colspan] {
+    grid-column: 1 / -1;
+  }
+
+  .entity-table .entity-identity {
+    font-size: 0.9375rem;
+  }
+
+  .entity-table .entity-status {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .entity-table .entity-actions {
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+  }
+
+  .entity-table td[colspan] {
+    padding-block: 2rem;
+  }
+}
+
+.responsive-app :is(button, a):focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-sidebar {
+    transition: none;
+  }
+}
+
+.responsive-dialog .dialog-close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+}

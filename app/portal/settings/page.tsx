@@ -161,7 +161,7 @@ export default function PortalSettingsPage() {
   }
 
   return (
-    <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-8 py-8 transition-colors">
+    <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 xl:px-8 py-6 sm:py-8 transition-colors">
       {/* Page Header */}
       <div
         className={`mb-6 pb-6 border-b ${
@@ -240,7 +240,7 @@ export default function PortalSettingsPage() {
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* Card: LLC Profile & Credentials (Name, Login, Password ONLY) */}
         <div
-          className={`rounded-2xl border p-6 transition-all ${
+          className={`rounded-2xl border p-4 sm:p-6 transition-all ${
             isDark
               ? "bg-[#0d0d10] border-[#222228] shadow-lg shadow-black/20"
               : "bg-white border-slate-200 shadow-sm"
@@ -383,11 +383,11 @@ export default function PortalSettingsPage() {
           </div>
 
           {/* Form Actions */}
-          <div className="mt-8 flex justify-end">
+          <div className="mt-6 flex justify-end">
             <button
               type="submit"
               disabled={isSaving}
-              className={`px-5 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm ${
+              className={`w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm ${
                 isDark
                   ? "bg-white text-black hover:bg-zinc-200 active:bg-zinc-300"
                   : "bg-slate-900 text-white hover:bg-slate-800 active:bg-black"
@@ -411,7 +411,7 @@ export default function PortalSettingsPage() {
 
       {/* Read-Only Entity Security Reference */}
       <div
-        className={`mt-8 rounded-2xl border p-6 text-xs ${
+        className={`mt-8 rounded-2xl border p-4 sm:p-6 text-xs ${
           isDark ? "bg-[#0d0d10] border-[#222228]" : "bg-white border-slate-200"
         }`}
       >
